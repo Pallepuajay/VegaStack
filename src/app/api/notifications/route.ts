@@ -6,7 +6,7 @@ import { requireAuth } from '@/lib/auth';
 export async function GET(req: NextRequest) {
   try {
     const user = await requireAuth(req);
-    if ('error' in user) return user;
+    if (user instanceof Response) return user;
 
     const notifications = await prisma.notification.findMany({
       where: { recipient_id: user.id },
@@ -33,7 +33,7 @@ export async function GET(req: NextRequest) {
 export async function PUT(req: NextRequest) {
   try {
     const user = await requireAuth(req);
-    if ('error' in user) return user;
+    if (user instanceof Response) return user;
 
     await prisma.notification.updateMany({
       where: { recipient_id: user.id, is_read: false },

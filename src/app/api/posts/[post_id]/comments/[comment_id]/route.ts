@@ -4,11 +4,11 @@ import { requireAuth } from '@/lib/auth';
 
 export async function DELETE(
   req: NextRequest,
-  { params }: { params: { post_id: string; comment_id: string } }
+  { params }: { params: Promise<{ post_id: string; comment_id: string }> }
 ) {
   try {
     const user = await requireAuth(req);
-    if ('error' in user) return user;
+    if (user instanceof Response) return user;
 
     const { post_id, comment_id } = await params;
 

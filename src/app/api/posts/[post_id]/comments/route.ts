@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { requireAuth } from '@/lib/auth';
 
-export async function GET(req: NextRequest, { params }: { params: { post_id: string } }) {
+export async function GET(req: NextRequest, { params }: { params: Promise<{ post_id: string }> }) {
   try {
     const { post_id } = await params;
     
@@ -21,10 +21,10 @@ export async function GET(req: NextRequest, { params }: { params: { post_id: str
   }
 }
 
-export async function POST(req: NextRequest, { params }: { params: { post_id: string } }) {
+export async function POST(req: NextRequest, { params }: { params: Promise<{ post_id: string }> }) {
   try {
     const user = await requireAuth(req);
-    if ('error' in user) return user;
+    if (user instanceof Response) return user;
 
     const { post_id } = await params;
     const { content } = await req.json();

@@ -5,7 +5,7 @@ import { requireAuth } from '@/lib/auth';
 export async function GET(req: NextRequest) {
   try {
     const user = await requireAuth(req);
-    if ('error' in user) return user;
+    if (user instanceof Response) return user;
 
     const profile = await prisma.user.findUnique({
       where: { id: user.id },
@@ -36,7 +36,7 @@ export async function GET(req: NextRequest) {
 export async function PUT(req: NextRequest) {
   try {
     const user = await requireAuth(req);
-    if ('error' in user) return user;
+    if (user instanceof Response) return user;
 
     const body = await req.json();
     const { bio, avatar_url, website, location, first_name, last_name } = body;

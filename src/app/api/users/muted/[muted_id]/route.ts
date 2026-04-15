@@ -8,7 +8,7 @@ const JWT_SECRET = process.env.JWT_SECRET || "your-secret-key";
 // DELETE /api/users/muted/[muted_id]
 export async function DELETE(
   req: Request,
-  { params }: { params: { muted_id: string } }
+  { params }: { params: Promise<{ muted_id: string }> }
 ) {
   try {
     const cookieStore = await cookies();
@@ -17,7 +17,7 @@ export async function DELETE(
     if (!token) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
     const decoded = jwt.verify(token, JWT_SECRET) as { userId: string };
-    const muted_id = params.muted_id;
+    const { muted_id } = await params;
 
     if (!muted_id) return NextResponse.json({ error: "Muted User ID is required" }, { status: 400 });
 

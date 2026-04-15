@@ -5,7 +5,7 @@ import { requireAuth } from '@/lib/auth';
 export async function POST(req: NextRequest) {
   try {
     const user = await requireAuth(req);
-    if ('error' in user) return user;
+    if (user instanceof Response) return user;
 
     const body = await req.json();
     const { content, image_url } = body;
@@ -36,6 +36,7 @@ export async function POST(req: NextRequest) {
 
 export async function GET(req: NextRequest) {
   try {
+    const { searchParams } = new URL(req.url);
     const author_id = searchParams.get('author_id');
     const page = parseInt(searchParams.get('page') || '1');
     const limit = parseInt(searchParams.get('limit') || '10');

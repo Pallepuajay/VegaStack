@@ -5,11 +5,11 @@ import { requireAuth } from '@/lib/auth';
 // GET /api/users/{user_id}/followers
 export async function GET(
   req: NextRequest,
-  { params }: { params: { user_id: string } }
+  { params }: { params: Promise<{ user_id: string }> }
 ) {
   try {
     const user = await requireAuth(req);
-    if ('error' in user) return user;
+    if (user instanceof Response) return user;
 
     const { user_id } = await params;
 

@@ -5,7 +5,7 @@ import { requireAuth } from '@/lib/auth';
 export async function GET(req: NextRequest) {
   try {
     const user = await requireAuth(req);
-    if ('error' in user) return user;
+    if (user instanceof Response) return user;
 
     const following = await prisma.follow.findMany({
       where: { follower_id: user.id },

@@ -9,7 +9,7 @@ const JWT_SECRET = process.env.JWT_SECRET || "your-secret-key";
 // Unblock a user
 export async function DELETE(
   req: Request,
-  { params }: { params: { blocked_id: string } }
+  { params }: { params: Promise<{ blocked_id: string }> }
 ) {
   try {
     const cookieStore = await cookies();
@@ -20,7 +20,7 @@ export async function DELETE(
     }
 
     const decoded = jwt.verify(token, JWT_SECRET) as { userId: string };
-    const blocked_id = params.blocked_id;
+    const { blocked_id } = await params;
 
     if (!blocked_id) {
       return NextResponse.json({ error: "Blocked User ID is required" }, { status: 400 });

@@ -5,7 +5,7 @@ import { requireAuth } from '@/lib/auth';
 export async function GET(req: NextRequest) {
   try {
     const user = await requireAuth(req);
-    if ('error' in user) return user;
+    if (user instanceof Response) return user;
 
     // Optional: pagination or search query
     const { searchParams } = new URL(req.url);

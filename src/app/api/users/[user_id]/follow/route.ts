@@ -2,10 +2,10 @@ import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { requireAuth } from '@/lib/auth';
 
-export async function POST(req: NextRequest, { params }: { params: { user_id: string } }) {
+export async function POST(req: NextRequest, { params }: { params: Promise<{ user_id: string }> }) {
   try {
     const user = await requireAuth(req);
-    if ('error' in user) return user;
+    if (user instanceof Response) return user;
 
     const { user_id } = await params;
 
@@ -43,10 +43,10 @@ export async function POST(req: NextRequest, { params }: { params: { user_id: st
   }
 }
 
-export async function DELETE(req: NextRequest, { params }: { params: { user_id: string } }) {
+export async function DELETE(req: NextRequest, { params }: { params: Promise<{ user_id: string }> }) {
   try {
     const user = await requireAuth(req);
-    if ('error' in user) return user;
+    if (user instanceof Response) return user;
 
     const { user_id } = await params;
 
