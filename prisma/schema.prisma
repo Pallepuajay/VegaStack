@@ -1,0 +1,142 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id         String   @id @default(uuid())
+  email      String   @unique
+  username   String   @unique
+  password   String
+  first_name String
+  last_name  String
+  bio        String?  @db.VarChar(160)
+  avatar_url String?
+  website    String?
+  location   String?
+  last_login DateTime?
+  is_active  Boolean  @default(true)
+  is_private Boolean  @default(false)
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  posts     Post[]
+  comments  Comment[]
+  likes     Like[]
+
+  followers Follow[] @relation("following")
+  following Follow[] @relation("follower")
+
+  blocking   Block[]  @relation("blocker")
+  blocked_by Block[]  @relation("blocked")
+  
+  muting     Mute[]   @relation("muter")
+  muted_by   Mute[]   @relation("muted")
+
+  notifications          Notification[] @relation("notif_recipient")
+  triggered_notifications Notification[] @relation("notif_actor")
+
+  @@map("users")
+}
+
+model Follow {
+  follower    User     @relation("follower", fields: [follower_id], references: [id], onDelete: Cascade)
+  follower_id String
+  following   User     @relation("following", fields: [following_id], references: [id], onDelete: Cascade)
+  following_id String
+  created_at  DateTime @default(now())
+
+  @@id([follower_id, following_id])
+  @@map("follows")
+}
+
+model Post {
+  id            String   @id @default(uuid())
+  content       String   @db.VarChar(280)
+  image_url     String?
+  is_active     Boolean  @default(true)
+  like_count    Int      @default(0)
+  comment_count Int      @default(0)
+  created_at    DateTime @default(now())
+  updated_at    DateTime @updatedAt
+
+  author_id     String
+  author        User      @relation(fields: [author_id], references: [id], onDelete: Cascade)
+  comments      Comment[]
+  likes         Like[]
+  notifications Notification[]
+
+  @@map("posts")
+}
+
+model Comment {
+  id         String   @id @default(uuid())
+  content    String
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  post_id    String
+  post       Post     @relation(fields: [post_id], references: [id], onDelete: Cascade)
+  user_id    String
+  user       User     @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+  @@map("comments")
+}
+
+model Like {
+  id         String   @id @default(uuid())
+  created_at DateTime @default(now())
+
+  post_id    String
+  post       Post     @relation(fields: [post_id], references: [id], onDelete: Cascade)
+  user_id    String
+  user       User     @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+  @@unique([post_id, user_id])
+  @@map("likes")
+}
+
+model Block {
+  blocker    User     @relation("blocker", fields: [blocker_id], references: [id], onDelete: Cascade)
+  blocker_id String
+  blocked    User     @relation("blocked", fields: [blocked_id], references: [id], onDelete: Cascade)
+  blocked_id String
+  created_at DateTime @default(now())
+
+  @@id([blocker_id, blocked_id])
+  @@map("blocks")
+}
+
+model Mute {
+  muter      User     @relation("muter", fields: [muter_id], references: [id], onDelete: Cascade)
+  muter_id   String
+  muted      User     @relation("muted", fields: [muted_id], references: [id], onDelete: Cascade)
+  muted_id   String
+  created_at DateTime @default(now())
+
+  @@id([muter_id, muted_id])
+  @@map("mutes")
+}
+
+model Notification {
+  id         String   @id @default(uuid())
+  type       String   // "like", "comment", "follow"
+  is_read    Boolean  @default(false)
+  created_at DateTime @default(now())
+
+  recipient_id String
+  recipient    User   @relation("notif_recipient", fields: [recipient_id], references: [id], onDelete: Cascade)
+
+  actor_id     String
+  actor        User   @relation("notif_actor", fields: [actor_id], references: [id], onDelete: Cascade)
+
+  post_id      String?
+  post         Post?  @relation(fields: [post_id], references: [id], onDelete: Cascade)
+
+  @@map("notifications")
+}

@@ -1,36 +1,76 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🚀 SocialConnect: Premium Social Networking Platform
 
-## Getting Started
+SocialConnect is a high-performance, aesthetically stunning social media application built with **Next.js 15**, **Prisma**, and **PostgreSQL (Supabase)**. It features a cosmic-inspired UI with immersive animations, real-time-like notifications, and a robust social graph.
 
-First, run the development server:
+## ✨ Core Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+### 🔐 Authentication & Security
+- **Secure Auth**: JWT-based authentication with HTTP-only cookies.
+- **Validation**: Strict server-side validation for emails, usernames, and passwords (bcryptjs).
+- **Session Management**: Persistent sessions with full Login/Register/Logout flows.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 📱 Social Graph & Feed
+- **Personalized Feed**: Content aggregation from followed users + own posts.
+- **Follow System**: Real-time follow/unfollow logic with unique constraints.
+- **User Discovery**: Explore page to discover and connect with new users.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 📝 Content Creation
+- **Rich Posts**: Support for text (280 chars) and high-quality image uploads.
+- **Image Optimization**: Direct integration with Supabase Storage (JPEG/PNG only, <2MB).
+- **Social Interactions**: High-performance Like and Comment systems with denormalized counters for speed.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 🔔 Real-time Ecosystem
+- **Instant Notifications**: Dynamic triggers for Likes, Comments, and Follows.
+- **Theme Engine**: Seamless transition between "Astro Dark" (glassmorphism/gradients) and "Clean Light" modes.
 
-## Learn More
+## 🛠 Tech Stack
 
-To learn more about Next.js, take a look at the following resources:
+- **Frontend**: Next.js 15 (App Router), Tailwind CSS, Framer Motion
+- **Backend**: Next.js API Routes, JWT Auth
+- **Database**: PostgreSQL via Supabase
+- **ORM**: Prisma
+- **UI Components**: Shadcn UI (Radix UI)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 🚀 Getting Started
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Prerequisites
+- Node.js 18.x or higher
+- A Supabase account (for PostgreSQL and Storage)
 
-## Deploy on Vercel
+### Setup
+1. **Clone & Install**
+   ```bash
+   git clone https://github.com/Pallepuajay/VegaStack.git
+   cd VegaStack
+   npm install
+   ```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+2. **Environment Variables**
+   Create a `.env` file:
+   ```env
+   DATABASE_URL="your-postgresql-connection-string"
+   DIRECT_URL="your-postgresql-direct-string"
+   JWT_SECRET="your-secure-secret"
+   NEXT_PUBLIC_SUPABASE_URL="your-supabase-url"
+   NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY="your-supabase-anon-key"
+   ```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+3. **Database Initialization**
+   ```bash
+   npx prisma generate
+   npx prisma db push
+   ```
+
+4. **Launch**
+   ```bash
+   npm run dev
+   ```
+
+## 📜 Assignment Specifications Compliance
+- ✅ **Stateless Auth**: Implemented via JWT.
+- ✅ **Data Integrity**: Postgres foreign keys and Prisma transactions.
+- ✅ **Image Constraints**: Strictly enforced (JPEG/PNG, 2MB max).
+- ✅ **Real-world UX**: Loading states, error handling, and responsive design.
+
+---
+*Created as part of the SocialConnect Web Application Assessment.*
